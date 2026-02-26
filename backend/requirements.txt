@@ -1,0 +1,4 @@
+flask==3.0.0
+markitdown==0.0.1a2
+python-multipart==0.0.6
+gunicorn==21.2.0

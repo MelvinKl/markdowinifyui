@@ -1,0 +1,6 @@
+apiVersion: v2
+name: markdowinifyui
+description: A Helm chart for MarkdowinifyUI - Convert various file formats to Markdown
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
