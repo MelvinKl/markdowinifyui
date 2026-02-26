@@ -19,6 +19,10 @@ make deploy
 make remove
 ```
 
+## CI/CD
+
+Docker images are automatically built and pushed to GitHub Container Registry (ghcr.io) on every push to the `main` branch. You can also manually trigger the build via the GitHub Actions workflow.
+
 ## License
 
 MIT
