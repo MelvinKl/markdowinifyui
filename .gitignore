@@ -5,3 +5,21 @@ build/
 .env.local
 *.log
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+backend_venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Test coverage
+coverage/
+.nyc_output/
