@@ -63,5 +63,8 @@ spec:
             - name: frontend
               containerPort: 80
               protocol: TCP
+          env:
+            - name: REACT_APP_API_URL
+              value: {{ .Values.config.backendUrl | quote }}
           resources:
             {{- toYaml .Values.resources.frontend | nindent 10 }}
