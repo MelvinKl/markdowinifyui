@@ -28,7 +28,7 @@ Run the test suite to verify backend and frontend functionality:
 make test
 
 # Run backend tests only
-cd backend && pytest --cov=. --cov-report=term-missing --cov-fail-under=80
+cd backend && PYTHONPATH=. ../backend_venv/bin/pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 
 # Run frontend tests only
 cd frontend && npm test
