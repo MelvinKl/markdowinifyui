@@ -1,4 +1,4 @@
-.PHONY: test build lint deploy remove setup-backend
+.PHONY: test build lint deploy remove setup-backend setup-frontend
 
 setup-backend:
 	@echo "Setting up backend virtual environment..."
@@ -8,7 +8,11 @@ setup-backend:
 	@./backend_venv/bin/pip install -q --upgrade pip
 	@./backend_venv/bin/pip install -q -r backend/requirements.txt
 
-test: setup-backend
+setup-frontend:
+	@echo "Setting up frontend dependencies..."
+	cd frontend && npm ci --silent
+
+test: setup-backend setup-frontend
 	@echo "Running backend tests..."
 	cd backend && PYTHONPATH=. ../backend_venv/bin/pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 	@echo "Running frontend tests..."
