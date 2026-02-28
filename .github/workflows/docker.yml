@@ -25,12 +25,12 @@ jobs:
 
       - name: Build and push backend Docker image
         run: |
-          export TAG=ghcr.io/${GITHUB_REPOSITORY@L}/backend:${{ github.sha }}
+          export TAG=ghcr.io/${GITHUB_REPOSITORY@L}/backend:latest
           docker build backend -t $TAG -f backend/Dockerfile
           docker push $TAG
 
       - name: Build and push frontend Docker image
         run: |
-          export TAG=ghcr.io/${GITHUB_REPOSITORY@L}/frontend:${{ github.sha }}
+          export TAG=ghcr.io/${GITHUB_REPOSITORY@L}/frontend:latest
           docker build frontend -t $TAG -f frontend/Dockerfile
           docker push $TAG
