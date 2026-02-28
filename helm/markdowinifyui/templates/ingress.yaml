@@ -20,6 +20,13 @@ spec:
     - host: {{ .host }}
       http:
         paths:
+          - path: /api/
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $.Release.Name }}-backend
+                port:
+                  number: {{ $.Values.service.backend.port }}
           {{- range .paths }}
           - path: {{ .path }}
             pathType: {{ .pathType }}
