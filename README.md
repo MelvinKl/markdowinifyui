@@ -19,6 +19,26 @@ make deploy
 make remove
 ```
 
+## Testing
+
+Run the test suite to verify backend and frontend functionality:
+
+```bash
+# Run all tests with coverage reporting (requires 80% minimum coverage)
+make test
+
+# Run backend tests only
+cd backend && pytest --cov=. --cov-report=term-missing --cov-fail-under=80
+
+# Run frontend tests only
+cd frontend && npm test
+```
+
+The test suite includes:
+- **Backend tests**: Flask API endpoint tests for health check and file conversion
+- **Frontend tests**: React component tests for UI interactions and state management
+- **Coverage**: Both backend and frontend maintain >80% code coverage
+
 ## CI/CD
 
 Docker images are automatically built and pushed to GitHub Container Registry (ghcr.io) on every push to the `main` branch. You can also manually trigger the build via the GitHub Actions workflow.

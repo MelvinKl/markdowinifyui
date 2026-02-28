@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from markitdown import MarkItDown
-import io
 import os
+import tempfile
 
 app = Flask(__name__)
 
@@ -23,9 +23,17 @@ def convert():
         return jsonify({"error": "Empty filename"}), 400
 
     try:
-        file_content = file.read()
-        result = md.convert(file_content, file.filename)
-        return jsonify({"markdown": result.text_content}), 200
+        with tempfile.NamedTemporaryFile(
+            delete=False, suffix=file.filename
+        ) as tmp_file:
+            file.save(tmp_file.name)
+            tmp_file_path = tmp_file.name
+
+        try:
+            result = md.convert(tmp_file_path)
+            return jsonify({"markdown": result.text_content}), 200
+        finally:
+            os.unlink(tmp_file_path)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
