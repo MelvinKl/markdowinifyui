@@ -2,11 +2,11 @@ replicaCount: 1
 
 image:
   backend:
-    repository: markdowinifyui/backend
+    repository: ghcr.io/melvinkl/markdowinifyui/backend
     tag: latest
     pullPolicy: IfNotPresent
   frontend:
-    repository: markdowinifyui/frontend
+    repository: ghcr.io/melvinkl/markdowinifyui/frontend
     tag: latest
     pullPolicy: IfNotPresent
 
