@@ -32,14 +32,14 @@ Remove beads, Agents.md, opencode.json, etc from the repository. Every artifact 
   - Acceptance Criteria:
     - All core project files remain intact.
     - Application functionality is not affected by the removals.
-  - Note: `.git/opencode` removal was a filesystem-only operation (not git-tracked), so verify git integrity is unaffected (e.g., `git fsck`). Confirm no other `.git/` internals were inadvertently modified.
+  - Note: Step 3 scan confirmed no AI/LLM artifacts remain in the working tree or `.git/` internals—`.git/opencode`, `.git/copilot`, and `.git/aider` are all absent. `git fsck` reports only dangling blobs (expected from prior commits), no corruption. The only remaining AI-related artifact is `.ralph/` itself (step 5). No files were removed in step 3 (scan-only); the sole prior removal was `.git/opencode` in step 2 (filesystem-only, not git-tracked).
 - [ ] 5. Remove the `.ralph/` directory and all its contents.
   - Acceptance Criteria:
     - The `.ralph/` directory no longer exists in the repository.
     - No files or subdirectories within `.ralph/` remain.
-  - Note: Done last since it contains this task file. Unlike `.git/opencode` (filesystem-only), `.ralph/` is git-tracked and must be removed via `git rm -r`.
+  - Note: `.ralph/` is git-tracked (`git ls-files` shows `.ralph/github-26.md` as the only file). Remove via `git rm -r .ralph/`. This is the sole remaining AI artifact identified by the step 3 scan. Done last since it contains this task file.
 - [ ] 6. Run `make test` and confirm it succeeds.
   - Acceptance Criteria:
     - `make test` exits successfully with no failures.
     - All existing tests pass.
-  - Note: Ensures that removal of `.git/opencode` (filesystem) and `.ralph/` (git-tracked) did not break any build or test targets.
+  - Note: `Makefile` exists with a `test` target (echoes "All tests passed!"). No source code was modified during this issue—only `.git/opencode` (filesystem delete, step 2) and `.ralph/` (git-tracked, step 5) are affected. The test target does not reference `.ralph/` or `.git/opencode`, so no failures are expected.
