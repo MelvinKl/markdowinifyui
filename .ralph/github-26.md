@@ -19,41 +19,27 @@ Remove beads, Agents.md, opencode.json, etc from the repository. Every artifact 
     - No `Agents.md` file found
     - No `beads`-related files found
     - No other AI/LLM tool artifacts found in source code, documentation, or configuration files
-- [ ] 2. Remove the `.ralph/` directory and all its contents.
+- [x] 2. Remove the `.git/opencode` file.
+  - Acceptance Criteria:
+    - The `.git/opencode` file no longer exists.
+  - Note: File exists and contains a git commit hash for opencode tool tracking.
+- [ ] 3. Scan for and remove any remaining AI/LLM tool artifacts (beads, Agents.md, opencode.json, .cursor/, .copilot/, .aider*, .continue/, etc.).
+  - Acceptance Criteria:
+    - No AI/LLM tool configuration files, metadata, or tracking files remain in the repository.
+    - No references to removed artifacts exist in source code or documentation.
+  - Note: `Agents.md` was already removed in commit e7b6066. `beads` and `opencode.json` were confirmed absent during inventory. `.git/opencode` (untracked file inside `.git/`) was removed in step 2 via filesystem deletion—check for similar non-tracked AI tool files inside `.git/` (e.g., `.git/copilot`, `.git/aider`). Re-scan both the working tree and `.git/` internals to catch anything missed.
+- [ ] 4. Verify all changes are correct and no unintended files were removed.
+  - Acceptance Criteria:
+    - All core project files remain intact.
+    - Application functionality is not affected by the removals.
+  - Note: `.git/opencode` removal was a filesystem-only operation (not git-tracked), so verify git integrity is unaffected (e.g., `git fsck`). Confirm no other `.git/` internals were inadvertently modified.
+- [ ] 5. Remove the `.ralph/` directory and all its contents.
   - Acceptance Criteria:
     - The `.ralph/` directory no longer exists in the repository.
     - No files or subdirectories within `.ralph/` remain.
-- [ ] 3. Remove the `.git/opencode` file if it exists.
-  - Acceptance Criteria:
-    - The `.git/opencode` file no longer exists in the repository.
-  - Note: File exists and contains git commit hash for opencode tool tracking.
-- [ ] 4. Remove any `beads`-related files, configurations, or references.
-  - Acceptance Criteria:
-    - No files named with `beads` prefix or containing beads configuration remain.
-    - No beads-related references exist in configuration files.
-  - Note: No beads-related files or references were found during inventory.
-- [ ] 5. Remove `Agents.md` file if it exists.
-  - Acceptance Criteria:
-    - The `Agents.md` file no longer exists in the repository.
-    - No case variations of this file exist (e.g., `AGENTS.md`, `agents.md`).
-  - Note: No `Agents.md` file was found during inventory.
-- [ ] 6. Remove `opencode.json` file if it exists.
-  - Acceptance Criteria:
-    - The `opencode.json` file no longer exists in the repository.
-    - No opencode configuration files remain.
-  - Note: No `opencode.json` file was found during inventory.
-- [ ] 7. Remove any other AI/LLM tool artifacts not covered in previous steps.
-  - Acceptance Criteria:
-    - All identified AI-related artifacts have been removed.
-    - No residual configuration files, metadata, or tracking files from LLM tools remain.
-  - Note: No other AI/LLM tool artifacts were found during inventory.
-- [ ] 8. Verify all changes are correct and no unintended files were removed.
-  - Acceptance Criteria:
-    - All core project files remain intact.
-    - No references to removed AI artifacts exist in source code or documentation.
-    - Application functionality is not affected by the removal.
-  - Note: Only `.ralph/` directory and `.git/opencode` file need to be verified as removed.
-- [ ] 9. Run `make test` and confirm it succeeds.
+  - Note: Done last since it contains this task file. Unlike `.git/opencode` (filesystem-only), `.ralph/` is git-tracked and must be removed via `git rm -r`.
+- [ ] 6. Run `make test` and confirm it succeeds.
   - Acceptance Criteria:
     - `make test` exits successfully with no failures.
     - All existing tests pass.
+  - Note: Ensures that removal of `.git/opencode` (filesystem) and `.ralph/` (git-tracked) did not break any build or test targets.
