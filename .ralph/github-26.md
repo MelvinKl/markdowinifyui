@@ -23,7 +23,7 @@ Remove beads, Agents.md, opencode.json, etc from the repository. Every artifact 
   - Acceptance Criteria:
     - The `.git/opencode` file no longer exists.
   - Note: File exists and contains a git commit hash for opencode tool tracking.
-- [ ] 3. Scan for and remove any remaining AI/LLM tool artifacts (beads, Agents.md, opencode.json, .cursor/, .copilot/, .aider*, .continue/, etc.).
+- [x] 3. Scan for and remove any remaining AI/LLM tool artifacts (beads, Agents.md, opencode.json, .cursor/, .copilot/, .aider*, .continue/, etc.).
   - Acceptance Criteria:
     - No AI/LLM tool configuration files, metadata, or tracking files remain in the repository.
     - No references to removed artifacts exist in source code or documentation.
