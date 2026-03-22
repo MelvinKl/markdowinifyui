@@ -12,10 +12,10 @@ coverage/
 
 # AI/LLM tool artifacts
 .ralph/
-.beads/
+.beads*
 beads.json
-.beads.json
 Agents.md
+agents.md
 opencode.json
 .opencode/
 .cursor/
@@ -29,7 +29,12 @@ opencode.json
 CLAUDE.md
 .cline/
 .clinerules
-.windsurf/
+.bolt/
+.idx/
+.replit*
+.windsurf*
+.roomodes
+.github/copilot-instructions.md
 .codeium/
 .tabnine_root
 .amazonq/
