@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-backend
+  name: {{ include "markdowinifyui.fullname" . }}-backend
   labels:
     app: markdowinifyui
     component: backend
@@ -39,7 +39,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-frontend
+  name: {{ include "markdowinifyui.fullname" . }}-frontend
   labels:
     app: markdowinifyui
     component: frontend

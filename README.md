@@ -46,3 +46,14 @@ image:
 
 This would pull the image `ghcr.io/melvinkl/markdowinifyui/backend:latest-arm64`.
 
+
+## Testing
+
+To run tests locally, execute:
+
+```bash
+make test
+```
+
+This will run the test suite for the application.
+
