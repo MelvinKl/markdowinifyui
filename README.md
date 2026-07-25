@@ -28,3 +28,21 @@ Tests are automatically run on every pull request against the `main` branch.
 ## License
 
 MIT
+
+
+## Helm Chart Configuration
+
+The Helm chart includes an `architecture` field under both `image.backend` and `image.frontend` to allow specifying the architecture suffix for the image tag (e.g., `arm64`). By default, it is empty, which uses the exact tag specified. To use an architecture-specific image, set the architecture field to the desired suffix (e.g., `arm64`), which will result in the image tag being `<tag>-<architecture>`.
+
+For example:
+
+```yaml
+image:
+  backend:
+    repository: ghcr.io/melvinkl/markdowinifyui/backend
+    tag: latest
+    architecture: arm64
+```
+
+This would pull the image `ghcr.io/melvinkl/markdowinifyui/backend:latest-arm64`.
+
