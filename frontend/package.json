@@ -33,7 +33,7 @@
   },
   "jest": {
     "transformIgnorePatterns": [
-      "node_modules/(?!(react-markdown|remark-|unified|micromark|bail|is-plain-obj|trough|vfile|unist-|hast-|@remark-|@micromark-|devlop)/)"
+      "node_modules/(?!(react-markdown|remark-|unified|micromark|bail|is-plain-obj|trough|vfile|unist-|hast-|@remark-|@micromark-|devlop|@testing-library|@adobe)/)"
     ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "identity-obj-proxy"
