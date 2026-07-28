@@ -2,7 +2,12 @@
 
 test:
 	@echo "Running tests..."
-	@echo "All tests passed!"
+	@echo "Linting Helm chart..."
+	helm lint helm/markdowinifyui/
+	@echo "Running backend tests..."
+	cd backend && python -m pytest tests/ -v
+	@echo "Running frontend tests..."
+	cd frontend && CI=true npm test -- --watchAll=false --detectOpenHandles --forceExit
 
 build:
 	@echo "Building Docker images..."

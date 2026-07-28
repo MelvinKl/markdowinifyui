@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-backend
+  name: {{ include "markdowinifyui.fullname" . }}-backend
   labels:
     app: markdowinifyui
     component: backend
@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: "{{ .Values.image.backend.repository }}:{{ .Values.image.backend.tag }}"
+          image: "{{ .Values.image.backend.repository }}:{{ .Values.image.backend.tag }}{{- if .Values.image.backend.architecture }}-{{ .Values.image.backend.architecture }}{{- end }}"
           imagePullPolicy: {{ .Values.image.backend.pullPolicy }}
           ports:
             - name: backend
@@ -39,7 +39,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-frontend
+  name: {{ include "markdowinifyui.fullname" . }}-frontend
   labels:
     app: markdowinifyui
     component: frontend
@@ -57,7 +57,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: "{{ .Values.image.frontend.repository }}:{{ .Values.image.frontend.tag }}"
+          image: "{{ .Values.image.frontend.repository }}:{{ .Values.image.frontend.tag }}{{- if .Values.image.frontend.architecture }}-{{ .Values.image.frontend.architecture }}{{- end }}"
           imagePullPolicy: {{ .Values.image.frontend.pullPolicy }}
           ports:
             - name: frontend
