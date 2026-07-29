@@ -31,5 +31,4 @@ def test_convert_endpoint(client):
         assert response.json["markdown"] == "# Hello World\n\nThis is a test."
         mock_convert.assert_called_once()
         args, kwargs = mock_convert.call_args
-        assert args[0] == b"Hello World"
-        assert args[1] == "test.txt"
+        assert isinstance(args[0], str) and args[0].endswith("test.txt")
