@@ -14,6 +14,14 @@
     "test": "react-scripts test --watchAll=false --coverage",
     "eject": "react-scripts eject"
   },
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!(react-markdown|remark-|unified|micromark|bail|is-plain-obj|trough|vfile|unist-|hast-|@remark-|@micromark-|devlop|@testing-library|@adobe)/)"
+    ],
+    "moduleNameMapper": {
+      "\\.(css|less|scss|sass)$": "identity-obj-proxy"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.2%",
@@ -30,13 +38,5 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "identity-obj-proxy": "^3.0.0"
-  },
-  "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!(react-markdown|remark-|unified|micromark|bail|is-plain-obj|trough|vfile|unist-|hast-|@remark-|@micromark-|devlop|@testing-library|@adobe)/)"
-    ],
-    "moduleNameMapper": {
-      "\\.(css|less|scss|sass)$": "identity-obj-proxy"
-    }
   }
 }

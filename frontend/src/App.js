@@ -59,6 +59,7 @@ function App() {
             type="file"
             onChange={handleFileChange}
             className="file-input"
+            data-testid="file-input"
           />
           <button type="submit" disabled={loading || !file} className="convert-button">
             {loading ? 'Converting...' : 'Convert to Markdown'}
