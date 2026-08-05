@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1785925964807" clover="3.2.0">
-  <project timestamp="1785925964807" name="All files">
+<coverage generated="1785926091524" clover="3.2.0">
+  <project timestamp="1785926091524" name="All files">
     <metrics statements="28" coveredstatements="25" conditionals="14" coveredconditionals="13" methods="3" coveredmethods="3" elements="45" coveredelements="41" complexity="0" loc="28" ncloc="28" packages="1" files="2" classes="2"/>
     <file name="App.js" path="/root/git/managed/markdowinifyui/frontend/src/App.js">
       <metrics statements="26" coveredstatements="25" conditionals="14" coveredconditionals="13" methods="3" coveredmethods="3"/>
