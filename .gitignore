@@ -19,6 +19,7 @@ backend_venv/
 .pytest_cache/
 .coverage
 htmlcov/
+frontend/coverage/
 
 # AI/LLM tool artifacts
 .ralph/
