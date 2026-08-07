@@ -33,7 +33,7 @@ def convert():
 
     try:
         with tempfile.NamedTemporaryFile(
-            delete=False, suffix=file.filename
+            delete=False, suffix=".tmp"
         ) as tmp_file:
             file.save(tmp_file.name)
             tmp_file_path = tmp_file.name
