@@ -19,6 +19,28 @@ make deploy
 make remove
 ```
 
+## API
+
+### `POST /convert`
+
+Converts an uploaded file to Markdown.
+
+**Request:** Multipart form-data with a `file` field containing the file to convert.
+
+**Response:** JSON object with a `markdown` field containing the converted Markdown text.
+
+**Behavior:** The uploaded file is saved to a temporary file on disk, and the file path is passed to `markitdown`'s `convert()` method. This approach is used because `markitdown` expects a file path (not raw bytes) for proper handling of certain file formats (e.g., images embedded in documents). The temporary file is cleaned up after conversion.
+
+**Example:**
+
+```bash
+curl -X POST -F "file=@document.pdf" http://localhost:8080/convert
+```
+
+```json
+{"markdown": "# Converted Content..."}
+```
+
 ## Testing
 
 Run the test suite to verify backend and frontend functionality:
