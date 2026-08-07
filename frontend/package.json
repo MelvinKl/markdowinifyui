@@ -16,7 +16,7 @@
   },
   "jest": {
     "transformIgnorePatterns": [
-      "node_modules/(?!(react-markdown|remark-|unified|micromark|bail|is-plain-obj|trough|vfile|unist-|hast-|@remark-|@micromark-|devlop|@testing-library|@adobe)/)"
+      "node_modules/(?!(react-markdown|@testing-library)/)"
     ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "identity-obj-proxy"

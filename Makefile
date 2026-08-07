@@ -10,7 +10,7 @@ setup-backend:
 
 setup-frontend:
 	@echo "Setting up frontend dependencies..."
-	cd frontend && npm ci
+	cd frontend && npm install
 
 test: setup-backend setup-frontend
 	@echo "Running tests..."
