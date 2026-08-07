@@ -15,9 +15,6 @@
     "eject": "react-scripts eject"
   },
   "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!(react-markdown|@testing-library)/)"
-    ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "identity-obj-proxy"
     }
