@@ -17,11 +17,19 @@ def test_health_endpoint(client):
     assert response.json == {"status": "healthy"}
 
 
-def test_convert_endpoint(client):
+def test_convert_endpoint(client, tmp_path):
     mock_result = MagicMock()
     mock_result.text_content = "# Hello World\n\nThis is a test."
 
-    with patch("app.md.convert", return_value=mock_result) as mock_convert:
+    # Capture the exact temp file path the app creates and pass it to the test.
+    tmp_file_path = str(tmp_path / "upload.tmp")
+    fake_tmp_file = MagicMock()
+    fake_tmp_file.name = tmp_file_path
+
+    with patch("app.tempfile.NamedTemporaryFile") as mock_ntf, \
+         patch("app.md.convert", return_value=mock_result) as mock_convert, \
+         patch("app.os.unlink") as mock_unlink:
+        mock_ntf.return_value.__enter__.return_value = fake_tmp_file
         data = {
             "file": (io.BytesIO(b"Hello World"), "test.txt")
         }
@@ -31,4 +39,5 @@ def test_convert_endpoint(client):
         assert response.json["markdown"] == "# Hello World\n\nThis is a test."
         mock_convert.assert_called_once()
         args, kwargs = mock_convert.call_args
-        assert isinstance(args[0], str) and args[0].endswith(".tmp")
+        assert args[0] == tmp_file_path
+        mock_unlink.assert_called_once_with(tmp_file_path)

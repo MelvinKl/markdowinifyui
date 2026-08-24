@@ -61,6 +61,8 @@ The test suite includes:
 - **Frontend tests**: React component tests for UI interactions and state management
 - **Coverage**: Both backend and frontend maintain >80% code coverage
 
+Test dependencies for the backend (e.g., `pytest`, `pytest-cov`) are kept separate from production dependencies in `backend/requirements-dev.txt`. `make setup-backend` (and the `make test` target, which invokes it) installs both `requirements.txt` and `requirements-dev.txt`.
+
 ## CI/CD
 
 Docker images are automatically built and pushed to GitHub Container Registry (ghcr.io) on every push to the `main` branch. You can also manually trigger the build via the GitHub Actions workflow.

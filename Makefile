@@ -6,7 +6,7 @@ setup-backend:
 		python3 -m venv backend_venv; \
 	fi
 	@./backend_venv/bin/pip install -q --upgrade pip
-	@./backend_venv/bin/pip install -q -r backend/requirements.txt
+	@./backend_venv/bin/pip install -q -r backend/requirements.txt -r backend/requirements-dev.txt
 
 setup-frontend:
 	@echo "Setting up frontend dependencies..."
@@ -17,7 +17,7 @@ test: setup-backend setup-frontend
 	@echo "Linting Helm chart..."
 	helm lint helm/markdowinifyui/
 	@echo "Running backend tests..."
-	cd backend && PYTHONPATH=. $(CURDIR)/backend_venv/bin/pytest --cov=. --cov-report=term-missing --cov-fail-under=80
+	cd backend && PYTHONPATH=. ../backend_venv/bin/pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 	@echo "Running frontend tests..."
 	cd frontend && npm test -- --watchAll=false --coverage --coverageThreshold='{"global":{"lines":80}}'
 
