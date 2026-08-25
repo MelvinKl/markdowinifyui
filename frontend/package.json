@@ -11,13 +11,13 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
+    "test": "react-scripts test --watchAll=false --coverage",
     "eject": "react-scripts eject"
   },
   "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!(@testing-library)/)"
-    ]
+    "moduleNameMapper": {
+      "\\.(css|less|scss|sass)$": "identity-obj-proxy"
+    }
   },
   "browserslist": {
     "production": [
@@ -32,8 +32,8 @@
     ]
   },
   "devDependencies": {
-    "@testing-library/dom": "^8.20.1",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "13.4.0"
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "identity-obj-proxy": "^3.0.0"
   }
 }

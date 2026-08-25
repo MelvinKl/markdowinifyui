@@ -5,10 +5,21 @@ build/
 .env.local
 *.log
 .DS_Store
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+backend_venv/
+.pytest_cache/
 .coverage
-coverage/
+htmlcov/
+frontend/coverage/
 
 # AI/LLM tool artifacts
 .ralph/

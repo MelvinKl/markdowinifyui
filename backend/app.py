@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from markitdown import MarkItDown
-import io
 import os
+import tempfile
 
 app = Flask(__name__)
 
@@ -15,6 +15,15 @@ def health():
 
 @app.route("/convert", methods=["POST"])
 def convert():
+    """
+    Convert an uploaded file to Markdown.
+
+    The uploaded file is saved to a temporary file on disk, and the file path
+    is passed to markitdown's convert() method. This is necessary because
+    markitdown expects a file path (not raw bytes) for proper handling of
+    certain file formats (e.g., images embedded in documents). The temporary
+    file is cleaned up after conversion.
+    """
     if "file" not in request.files:
         return jsonify({"error": "No file provided"}), 400
 
@@ -23,9 +32,17 @@ def convert():
         return jsonify({"error": "Empty filename"}), 400
 
     try:
-        file_content = file.read()
-        result = md.convert(file_content, file.filename)
-        return jsonify({"markdown": result.text_content}), 200
+        with tempfile.NamedTemporaryFile(
+            delete=False, suffix=".tmp"
+        ) as tmp_file:
+            file.save(tmp_file.name)
+            tmp_file_path = tmp_file.name
+
+        try:
+            result = md.convert(tmp_file_path)
+            return jsonify({"markdown": result.text_content}), 200
+        finally:
+            os.unlink(tmp_file_path)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
