@@ -26,7 +26,7 @@ test: setup-backend setup-frontend
 	@echo "Running backend tests..."
 	cd backend && PYTHONPATH=. $(BACKEND_PYTHON) -m pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 	@echo "Running frontend tests..."
-	cd frontend && npm test -- --watchAll=false --coverage --coverageThreshold='{"global":{"lines":80}}'
+	cd frontend && npm test -- --coverageThreshold='{"global":{"lines":80}}'
 
 build:
 	@echo "Building Docker images..."
