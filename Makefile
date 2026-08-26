@@ -1,10 +1,3 @@
-# Use the local backend venv when present, otherwise fall back to the system python
-ifneq ($(wildcard ./backend_venv/bin/python),)
-BACKEND_PYTHON ?= $(CURDIR)/backend_venv/bin/python
-else
-BACKEND_PYTHON ?= python
-endif
-
 .PHONY: test build lint deploy remove setup-backend setup-frontend
 
 setup-backend:
@@ -17,14 +10,14 @@ setup-backend:
 
 setup-frontend:
 	@echo "Setting up frontend dependencies..."
-	cd frontend && npm install
+	cd frontend && npm ci
 
 test: setup-backend setup-frontend
 	@echo "Running tests..."
 	@echo "Linting Helm chart..."
 	helm lint helm/markdowinifyui/
 	@echo "Running backend tests..."
-	cd backend && PYTHONPATH=. $(BACKEND_PYTHON) -m pytest --cov=. --cov-report=term-missing --cov-fail-under=80
+	cd backend && PYTHONPATH=. ../backend_venv/bin/python -m pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 	@echo "Running frontend tests..."
 	cd frontend && npm test -- --coverageThreshold='{"global":{"lines":80}}'
 
