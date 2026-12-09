@@ -16,7 +16,7 @@ describe('App rendering', () => {
   test('renders header correctly', () => {
     render(<App />);
     expect(screen.getByText('MarkdowinifyUI')).toBeInTheDocument();
-    expect(screen.getByText('Convert various file formats to Markdown')).toBeInTheDocument();
+    expect(screen.getByText('Convert documents to Markdown')).toBeInTheDocument();
   });
 
   test('renders file input and convert button', () => {
@@ -55,7 +55,7 @@ describe('App rendering', () => {
     fireEvent.submit(form);
 
     await waitFor(() => {
-      expect(screen.getByText('Converting...')).toBeInTheDocument();
+      expect(screen.getByText('Converting…')).toBeInTheDocument();
     });
   });
 });

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
 import './App.css';
 
 function App() {
@@ -50,19 +49,23 @@ function App() {
     <div className="app">
       <header className="header">
         <h1>MarkdowinifyUI</h1>
-        <p>Convert various file formats to Markdown</p>
+        <p className="subtitle">Convert documents to Markdown</p>
       </header>
 
       <main className="main">
         <form onSubmit={handleSubmit} className="upload-form">
+          <label className="file-label" htmlFor="file-input">
+            {file ? file.name : 'Choose a file to convert'}
+          </label>
           <input
+            id="file-input"
             type="file"
             onChange={handleFileChange}
             className="file-input"
             data-testid="file-input"
           />
           <button type="submit" disabled={loading || !file} className="convert-button">
-            {loading ? 'Converting...' : 'Convert to Markdown'}
+            {loading ? 'Converting…' : 'Convert to Markdown'}
           </button>
         </form>
 
@@ -70,10 +73,7 @@ function App() {
 
         {markdown && (
           <div className="result">
-            <h2>Converted Markdown:</h2>
-            <div className="markdown-content">
-              <ReactMarkdown>{markdown}</ReactMarkdown>
-            </div>
+            <p className="result-info">Conversion complete</p>
             <button
               type="button"
               className="download-button"
@@ -89,7 +89,7 @@ function App() {
                 URL.revokeObjectURL(url);
               }}
             >
-              Download as .md
+              Download .md
             </button>
           </div>
         )}

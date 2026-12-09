@@ -31,9 +31,8 @@ describe('App file upload and conversion', () => {
     fireEvent.submit(form);
 
     await waitFor(() => {
-      expect(screen.getByText('Converted Markdown:')).toBeInTheDocument();
-      // react-markdown renders `# Test Markdown` as an <h1>
-      expect(screen.getByRole('heading', { name: 'Test Markdown' })).toBeInTheDocument();
+      expect(screen.getByText('Conversion complete')).toBeInTheDocument();
+      expect(screen.getByText('Download .md')).toBeInTheDocument();
     });
   });
 
@@ -55,14 +54,15 @@ describe('App file upload and conversion', () => {
     fireEvent.submit(form);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Old Markdown' })).toBeInTheDocument();
+      expect(screen.getByText('Conversion complete')).toBeInTheDocument();
+      expect(screen.getByText('Download .md')).toBeInTheDocument();
     });
 
     const file2 = new File(['content2'], 'test2.txt', { type: 'text/plain' });
     fireEvent.change(fileInput, { target: { files: [file2] } });
 
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { name: 'Old Markdown' })).not.toBeInTheDocument();
+      expect(screen.queryByText('Conversion complete')).not.toBeInTheDocument();
     });
   });
 });
