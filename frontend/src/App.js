@@ -74,6 +74,23 @@ function App() {
             <div className="markdown-content">
               <ReactMarkdown>{markdown}</ReactMarkdown>
             </div>
+            <button
+              type="button"
+              className="download-button"
+              onClick={() => {
+                const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = (file ? file.name.replace(/\.[^.]*$/, '') : 'converted') + '.md';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Download as .md
+            </button>
           </div>
         )}
       </main>
