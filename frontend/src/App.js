@@ -28,7 +28,7 @@ function App() {
     formData.append('file', file);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/convert`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL || ''}/convert`, {
         method: 'POST',
         body: formData,
       });
