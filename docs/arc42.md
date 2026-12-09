@@ -16,6 +16,16 @@
 - Kubernetes deployment via Helm
 - React frontend, Python backend
 
+### Resources / deployment sizing
+
+Backend conversion memory budget (issue #7): the Docling 2 default pipeline
+(layout + TableFormer + OCR engines) needs several hundred MB of model
+artifacts on disk plus the torch runtime, so the backend container is sized
+at 1000m/2048Mi limits and 500m/1024Mi requests. The previous 512Mi limit
+was sized for the lightweight markitdown stack and would risk OOMKill with
+Docling 2. Values live in the Helm chart and must be mirrored in the gitops
+values repo (`gitops/values/markdownifyui.yaml`) at deploy time.
+
 ## 3. System Overview
 
 ```

@@ -8,6 +8,11 @@ A Kubernetes-based service that provides a web UI for converting various file fo
 - **Backend**: Python service using markitdown
 - **Deployment**: Helm chart for Kubernetes
 - **Storage**: None (stateless - files are processed and returned immediately)
+- **Resource sizing** (issue #7): backend container runs with 1000m/2048Mi
+  limits and 500m/1024Mi requests to accommodate Docling 2 model artifacts
+  (layout + TableFormer + OCR) and the torch runtime; the previous 512Mi
+  budget was sized for the lightweight markitdown stack. Mirror the values in
+  the gitops values repo (`gitops/values/markdownifyui.yaml`) at deploy time.
 
 ## Quick Start
 

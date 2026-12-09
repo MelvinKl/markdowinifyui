@@ -34,14 +34,21 @@ ingress:
     secretName: ""
     clusterIssuer: ""
 
+# Sizing rationale (issue #7): the backend conversion stack is being
+# migrated to Docling 2, whose default pipeline loads layout, TableFormer
+# and OCR model artifacts (several hundred MB on disk) plus the torch
+# runtime. The previous 512Mi limit was sized for the lightweight
+# markitdown==0.0.1a2 stack and is insufficient for the Docling 2 stack;
+# running it in a 512Mi cgroup risks OOMKill. This must be mirrored in the
+# gitops values repo (gitops/values/markdownifyui.yaml) at deploy time.
 resources:
   backend:
     limits:
-      cpu: 500m
-      memory: 512Mi
+      cpu: 1000m
+      memory: 2048Mi
     requests:
-      cpu: 250m
-      memory: 256Mi
+      cpu: 500m
+      memory: 1024Mi
   frontend:
     limits:
       cpu: 250m
