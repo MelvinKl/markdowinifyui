@@ -17,7 +17,7 @@ test: setup-backend setup-frontend
 	@echo "Linting Helm chart..."
 	helm lint helm/markdowinifyui/
 	@echo "Running backend tests..."
-	cd backend && PYTHONPATH=. ../backend_venv/bin/python -m pytest --cov=. --cov-report=term-missing --cov-fail-under=80
+	cd backend && PYTHONPATH=. ../backend_venv/bin/python -m pytest --cov=app --cov-report=term-missing --cov-fail-under=80
 	@echo "Running frontend tests..."
 	cd frontend && npm test -- --coverageThreshold='{"global":{"lines":80}}'
 
