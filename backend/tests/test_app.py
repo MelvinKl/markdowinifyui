@@ -17,6 +17,22 @@ def test_health_endpoint(client):
     assert response.json == {"status": "healthy"}
 
 
+def test_api_prefixed_health_endpoint(client):
+    """Issue #3: the ingress routes /api/* to the backend and the frontend is
+    configured with REACT_APP_API_URL=/api, so /api/health must answer too."""
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json == {"status": "healthy"}
+
+
+def test_api_prefixed_convert_route_registered(client):
+    """Issue #3: /api/convert must be reachable (same contract as /convert);
+    a request without a file must yield the 400 contract, not a 404."""
+    response = client.post("/api/convert")
+    assert response.status_code == 400
+    assert response.json == {"error": "No file provided"}
+
+
 def test_convert_endpoint(client, tmp_path):
     mock_result = MagicMock()
     mock_result.text_content = "# Hello World\n\nThis is a test."

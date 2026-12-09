@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Blueprint
 from markitdown import MarkItDown
 import os
 import tempfile
@@ -11,6 +11,25 @@ md = MarkItDown()
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "healthy"}), 200
+
+
+# The Helm chart routes /api/* to the backend service and the frontend is
+# configured with REACT_APP_API_URL=/api (values.yaml: config.backendUrl), so
+# the conversion endpoint must also be reachable under the /api prefix —
+# otherwise production requests to /api/convert 404. Registering the same
+# views under the blueprint keeps the root-level routes (and the dev default
+# http://localhost:8080) working unchanged. See issue #3.
+api = Blueprint("api", __name__, url_prefix="/api")
+
+
+@api.route("/health", methods=["GET"])
+def api_health():
+    return health()
+
+
+@api.route("/convert", methods=["POST"])
+def api_convert():
+    return convert()
 
 
 @app.route("/convert", methods=["POST"])
@@ -45,6 +64,8 @@ def convert():
             os.unlink(tmp_file_path)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+app.register_blueprint(api)
 
 
 if __name__ == "__main__":
