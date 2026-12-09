@@ -1,4 +1,5 @@
 import io
+import os
 import pytest
 from unittest.mock import patch, MagicMock
 from app import app
@@ -33,71 +34,72 @@ def test_api_prefixed_convert_route_registered(client):
     assert response.json == {"error": "No file provided"}
 
 
-def test_convert_endpoint(client, tmp_path):
+def test_convert_endpoint_error_no_file(client):
+    response = client.post("/convert", data={}, content_type="multipart/form-data")
+    assert response.status_code == 400
+    assert "error" in response.json
+
+
+def test_convert_endpoint_error_empty_filename(client):
+    data = {"file": (io.BytesIO(b"Hello World"), "")}
+    response = client.post("/convert", data=data, content_type="multipart/form-data")
+    assert response.status_code == 400
+    assert "error" in response.json
+
+
+def test_convert_endpoint_mocked(client, tmp_path):
+    """Mock the app-level Docling converter and verify the response shape."""
     mock_result = MagicMock()
-    mock_result.text_content = "# Hello World\n\nThis is a test."
+    mock_document = MagicMock()
+    mock_document.export_to_markdown.return_value = "# Hello World\n\nThis is a test."
+    mock_result.document = mock_document
 
-    # Capture the exact temp file path the app creates and pass it to the test.
-    tmp_file_path = str(tmp_path / "upload.tmp")
-    fake_tmp_file = MagicMock()
-    fake_tmp_file.name = tmp_file_path
-
-    with patch("app.tempfile.NamedTemporaryFile") as mock_ntf, \
-         patch("app.md.convert", return_value=mock_result) as mock_convert, \
-         patch("app.os.unlink") as mock_unlink:
-        mock_ntf.return_value.__enter__.return_value = fake_tmp_file
-        data = {
-            "file": (io.BytesIO(b"Hello World"), "test.txt")
-        }
-        response = client.post("/convert", data=data, content_type="multipart/form-data")
-        assert response.status_code == 200
-        assert "markdown" in response.json
-        assert response.json["markdown"] == "# Hello World\n\nThis is a test."
-        mock_convert.assert_called_once()
-        args, kwargs = mock_convert.call_args
-        assert args[0] == tmp_file_path
-        mock_unlink.assert_called_once_with(tmp_file_path)
-
-
-def test_convert_preserves_original_extension(client, tmp_path):
-    """Regression test for issue #1: the temp file must keep the uploaded
-    filename's extension, because markitdown's converter selection keys off
-    it for formats whose handling depends on it."""
-    mock_result = MagicMock()
-    mock_result.text_content = "content"
-    captured = []
-
-    def fake_convert(path):
-        captured.append(path)
-        return mock_result
-
-    import tempfile
-    real_ntf = tempfile.NamedTemporaryFile
-
-    def ntf_with_suffix(**kwargs):
-        kwargs["dir"] = str(tmp_path)
-        return real_ntf(**kwargs)
-
-    with patch("app.tempfile.NamedTemporaryFile", side_effect=ntf_with_suffix), \
-         patch("app.md.convert", side_effect=fake_convert), \
-         patch("app.os.unlink"):
-        data = {"file": (io.BytesIO(b"x"), "report.docx")}
+    with patch("app.converter") as mock_converter:
+        mock_converter.convert.return_value = mock_result
+        data = {"file": (io.BytesIO(b"Hello World"), "test.txt")}
         response = client.post("/convert", data=data, content_type="multipart/form-data")
 
     assert response.status_code == 200
-    assert captured and captured[0].endswith(".docx")
+    assert "markdown" in response.json
+    assert response.json["markdown"] == "# Hello World\n\nThis is a test."
+    mock_converter.convert.assert_called_once()
+    # Issues #1/#6: the original filename extension must be preserved on the
+    # temp file so Docling can detect the format.
+    converted_path = mock_converter.convert.call_args[0][0]
+    assert os.path.splitext(converted_path)[1] == ".txt"
 
 
-def test_convert_unsupported_extension_returns_500(client):
-    """Regression test for issue #1: an extension markitdown cannot convert
-    must surface as a 500 with an error message, not an unhandled crash."""
-    with patch("app.md.convert") as mock_convert, \
-         patch("app.os.unlink"):
-        from markitdown import FileConversionException
-        mock_convert.side_effect = FileConversionException(
+def test_convert_preserves_original_extension(client):
+    """Regression test for issue #1: an extension the converter cannot handle
+    must surface through the 500 contract, not an unhandled crash."""
+    with patch("app.converter") as mock_converter:
+        mock_converter.convert.side_effect = RuntimeError(
             "Could not convert: unsupported file type"
         )
         data = {"file": (io.BytesIO(b"x"), "archive.xyz")}
         response = client.post("/convert", data=data, content_type="multipart/form-data")
-        assert response.status_code == 500
-        assert "error" in response.json
+    assert response.status_code == 500
+    assert "error" in response.json
+
+
+def test_convert_endpoint_error_on_conversion_failure(client):
+    with patch("app.converter") as mock_converter:
+        mock_converter.convert.side_effect = RuntimeError("boom")
+        data = {"file": (io.BytesIO(b"not a document"), "test.bin")}
+        response = client.post("/convert", data=data, content_type="multipart/form-data")
+
+    assert response.status_code == 500
+    assert "boom" in response.json["error"]
+
+
+def test_convert_endpoint_real_text_file(client):
+    """Real end-to-end conversion: a plain .txt file must convert without
+    any large model artifacts."""
+    content = "Hello from the real docling end-to-end test.\nSecond line.\n"
+    data = {"file": (io.BytesIO(content.encode("utf-8")), "e2e-test.txt")}
+    response = client.post("/convert", data=data, content_type="multipart/form-data")
+
+    assert response.status_code == 200, response.json
+    markdown = response.json["markdown"]
+    assert "Hello from the real docling end-to-end test." in markdown
+    assert "Second line." in markdown

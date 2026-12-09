@@ -2,7 +2,7 @@
 
 ## 1. Introduction and Goals
 
-**MarkdowinifyUI** is a web service that converts various file formats to Markdown using Microsoft's markitdown library. Users upload a file through a web UI and receive the converted Markdown content.
+**MarkdowinifyUI** is a web service that converts various file formats to Markdown using the [Docling](https://docling-project.github.io/docling/) library (v2). Users upload a file through a web UI and receive the converted Markdown content.
 
 ### Key Goals
 - Simple file-to-markdown conversion
@@ -31,7 +31,7 @@ values repo (`gitops/values/markdownifyui.yaml`) at deploy time.
 ```
 ┌─────────────┐     ┌─────────────────┐     ┌────────────────┐
 │   Browser   │────▶│   React UI      │────▶│  Python API    │
-│  (User)     │◀────│  (Frontend)     │◀────│  (markitdown)  │
+│  (User)     │◀────│  (Frontend)     │◀────│  (Docling 2)   │
 └─────────────┘     └─────────────────┘     └────────────────┘
 ```
 
@@ -42,9 +42,9 @@ values repo (`gitops/values/markdownifyui.yaml`) at deploy time.
 - Display converted Markdown
 - Simple, responsive design
 
-### Backend (Python + markitdown)
+### Backend (Python + Docling 2)
 - REST API endpoint for file upload
-- Uses markitdown for conversion
+- Uses Docling 2's DocumentConverter for conversion
 - Returns Markdown to client
 
 ### Infrastructure
@@ -56,11 +56,11 @@ values repo (`gitops/values/markdownifyui.yaml`) at deploy time.
 1. User opens web UI
 2. User selects a file to upload
 3. File is sent to backend API
-4. Backend converts file to Markdown using markitdown
+4. Backend converts file to Markdown using Docling 2
 5. Markdown is displayed to user
 
 ## 6. Glossary
 
-- **markitdown**: Microsoft library for converting various formats to Markdown
+- **Docling**: IBM/docling-project library for converting various document formats to Markdown
 - **Helm**: Kubernetes package manager
 - **React**: JavaScript library for building user interfaces

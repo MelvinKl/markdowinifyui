@@ -1,11 +1,11 @@
 from flask import Flask, request, jsonify, Blueprint
-from markitdown import MarkItDown
+from docling.document_converter import DocumentConverter
 import os
 import tempfile
 
 app = Flask(__name__)
 
-md = MarkItDown()
+converter = DocumentConverter()
 
 
 @app.route("/health", methods=["GET"])
@@ -37,12 +37,13 @@ def convert():
     """
     Convert an uploaded file to Markdown.
 
-    The uploaded file is saved to a temporary file on disk that preserves the
-    original filename extension, and the file path is passed to markitdown's
-    convert() method. This is necessary because markitdown uses the file
-    extension (and content inspection) to select a converter for formats
-    whose handling depends on it (e.g., images embedded in documents).
-    The temporary file is cleaned up after conversion.
+    The uploaded file is saved to a temporary file on disk, preserving the
+    original filename's extension so that Docling can detect the correct
+    format from the filename (or mimetype hints). The file path is then
+    passed to Docling's DocumentConverter.convert(), which parses the
+    document and returns a DoclingDocument; its content is exported to
+    Markdown via export_to_markdown(). The temporary file is cleaned up
+    after conversion.
     """
     if "file" not in request.files:
         return jsonify({"error": "No file provided"}), 400
@@ -52,18 +53,18 @@ def convert():
         return jsonify({"error": "Empty filename"}), 400
 
     try:
-        # Preserve the original extension: markitdown's converter selection
-        # keys off the extension for formats that need it (issue #1).
-        suffix = os.path.splitext(file.filename)[1] or ".tmp"
+        # Preserve the original extension: Docling's format detection keys
+        # off it for formats that need it (issues #1/#6).
+        extension = os.path.splitext(file.filename)[1] or ".tmp"
         with tempfile.NamedTemporaryFile(
-            delete=False, suffix=suffix
+            delete=False, suffix=extension
         ) as tmp_file:
             file.save(tmp_file.name)
             tmp_file_path = tmp_file.name
 
         try:
-            result = md.convert(tmp_file_path)
-            return jsonify({"markdown": result.text_content}), 200
+            result = converter.convert(tmp_file_path)
+            return jsonify({"markdown": result.document.export_to_markdown()}), 200
         finally:
             os.unlink(tmp_file_path)
     except Exception as e:

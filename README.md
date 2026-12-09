@@ -1,11 +1,11 @@
 # MarkdowinifyUI
 
-A Kubernetes-based service that provides a web UI for converting various file formats to Markdown using [markitdown](https://github.com/microsoft/markitdown).
+A Kubernetes-based service that provides a web UI for converting various file formats to Markdown using [Docling](https://docling-project.github.io/docling/).
 
 ## Overview
 
 - **UI**: React-based web interface
-- **Backend**: Python service using markitdown
+- **Backend**: Python service using Docling 2
 - **Deployment**: Helm chart for Kubernetes
 - **Storage**: None (stateless - files are processed and returned immediately)
 - **Resource sizing** (issue #7): backend container runs with 1000m/2048Mi
@@ -34,7 +34,7 @@ Converts an uploaded file to Markdown.
 
 **Response:** JSON object with a `markdown` field containing the converted Markdown text.
 
-**Behavior:** The uploaded file is saved to a temporary file on disk, and the file path is passed to `markitdown`'s `convert()` method. This approach is used because `markitdown` expects a file path (not raw bytes) for proper handling of certain file formats (e.g., images embedded in documents). The temporary file is cleaned up after conversion.
+**Behavior:** The uploaded file is saved to a temporary file on disk (preserving the original filename extension so Docling can detect the format), and the file path is passed to Docling 2's `DocumentConverter.convert()`. The converted document is exported to Markdown via `export_to_markdown()`. The temporary file is cleaned up after conversion.
 
 **Example:**
 
